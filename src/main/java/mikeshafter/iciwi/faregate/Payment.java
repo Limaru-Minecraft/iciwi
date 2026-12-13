@@ -48,15 +48,8 @@ public Payment() {
 		// Pay
 		Material cardMaterial = Material.valueOf(plugin.getConfig().getString("card.material"));
 
-		/**
- 		* TO-DO: if pay by hand it can't check for item's lore
- 		*/
-		if (item == null || item.getType() == Material.AIR) { // if pay by hand
-    		Iciwi.economy.withdrawPlayer(player, price);
-			cashDivert = false;
-			payByCash = true;
-
-		} else if (item.getType() == cardMaterial && IciwiUtil.loreCheck(item)) { // if tap card
+		// if its not card material, pay by player wallet
+		if (item.getType() == cardMaterial && IciwiUtil.loreCheck(item)) { // if tap card
 
 			// Try paying with card
 			Optional<IcCard> cardOpt = IciwiUtil.IcCardFromItem(item);
@@ -73,7 +66,8 @@ public Payment() {
 				payByCash = true;
 			}
 
-		} else { // else pay by cash
+		} else { 
+			// else pay by cash
 			Iciwi.economy.withdrawPlayer(player, price);
 			cashDivert = false;
 			payByCash = true;
@@ -90,7 +84,9 @@ public Payment() {
 		player.playSound(player, plugin.getConfig().getString("payment-noise", "minecraft:block.amethyst_block.step"), SoundCategory.MASTER, 1f, 1f);
 
 		// Receipt if pay by cash
-		if (payByCash) player.getInventory().addItem(IciwiUtil.makeItem(Material.FILLED_MAP, 0, Component.text("§7Receipt"), Component.text("Ticket/Receipt"), Component.text("Location: " + station), Component.text("Fare: " + price) ));
+		if (payByCash) {
+			player.getInventory().addItem(IciwiUtil.makeItem(Material.FILLED_MAP, 0, Component.text("§7Receipt"), Component.text("Ticket/Receipt"), Component.text("Location: " + station), Component.text("Fare: " + price) ));
+		}
 
 		// logger
 		Map<String, String> lMap = Map.of("player", player.getUniqueId().toString(), "price", String.valueOf(price), "station", station, "serial", logSerial);
