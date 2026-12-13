@@ -264,7 +264,6 @@ public void topUpCard () {
 			double value = Double.parseDouble(ctx.getString("value"));
 
 			if (Iciwi.economy.getBalance(player) >= value) {
-				Iciwi.economy.withdrawPlayer(player, value);
 				// Get old value for message
 				double old = this.insertedCard.getValue();
 
