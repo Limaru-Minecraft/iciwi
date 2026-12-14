@@ -1,10 +1,12 @@
 package mikeshafter.iciwi.api;
 
 import mikeshafter.iciwi.Iciwi;
+import org.bukkit.Material;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import mikeshafter.iciwi.util.IciwiUtil;
 import org.bukkit.Location;
@@ -43,7 +45,7 @@ public FareGate (String path, Vector locationOffset) {
 @EventHandler(priority = EventPriority.LOWEST)
 public void onPlayerInteract (PlayerInteractEvent event) {
 	Block block = event.getClickedBlock();
-	if (block == null || event.getItem() == null) return;
+	if (block == null) return;
 	Location clickedLocation = block.getLocation();
 	clickedLocation.add(this.locationOffset);
 	BlockState signState = clickedLocation.getBlock().getState();
@@ -63,7 +65,7 @@ public void onPlayerInteract (PlayerInteractEvent event) {
 		IciwiUtil.parseComponent(side.line(3)).replaceAll("[\\[\\]]", "")
 	};
 
-	var item = event.getItem();
+	var item = event.getItem() == null ? new ItemStack(Material.AIR) : event.getItem();
 	this.signInfo = new SignInfo(item, signText, sign);
 	onInteract(event.getPlayer(), signInfo);
 }
